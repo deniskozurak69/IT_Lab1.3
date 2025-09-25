@@ -1,0 +1,65 @@
+E:\My files\IT\TableDbManagement\TableDbManagement\bin\Debug\net8.0\appsettings.Development.json
+E:\My files\IT\TableDbManagement\TableDbManagement\bin\Debug\net8.0\appsettings.json
+E:\My files\IT\TableDbManagement\TableDbManagement\bin\Debug\net8.0\TableDbManagement.staticwebassets.runtime.json
+E:\My files\IT\TableDbManagement\TableDbManagement\bin\Debug\net8.0\TableDbManagement.exe
+E:\My files\IT\TableDbManagement\TableDbManagement\bin\Debug\net8.0\TableDbManagement.deps.json
+E:\My files\IT\TableDbManagement\TableDbManagement\bin\Debug\net8.0\TableDbManagement.runtimeconfig.json
+E:\My files\IT\TableDbManagement\TableDbManagement\bin\Debug\net8.0\TableDbManagement.dll
+E:\My files\IT\TableDbManagement\TableDbManagement\bin\Debug\net8.0\TableDbManagement.pdb
+E:\My files\IT\TableDbManagement\TableDbManagement\obj\Debug\net8.0\TableDbManagement.GeneratedMSBuildEditorConfig.editorconfig
+E:\My files\IT\TableDbManagement\TableDbManagement\obj\Debug\net8.0\TableDbManagement.AssemblyInfoInputs.cache
+E:\My files\IT\TableDbManagement\TableDbManagement\obj\Debug\net8.0\TableDbManagement.AssemblyInfo.cs
+E:\My files\IT\TableDbManagement\TableDbManagement\obj\Debug\net8.0\TableDbManagement.csproj.CoreCompileInputs.cache
+E:\My files\IT\TableDbManagement\TableDbManagement\obj\Debug\net8.0\TableDbManagement.MvcApplicationPartsAssemblyInfo.cache
+E:\My files\IT\TableDbManagement\TableDbManagement\obj\Debug\net8.0\TableDbManagement.RazorAssemblyInfo.cache
+E:\My files\IT\TableDbManagement\TableDbManagement\obj\Debug\net8.0\TableDbManagement.RazorAssemblyInfo.cs
+E:\My files\IT\TableDbManagement\TableDbManagement\obj\Debug\net8.0\staticwebassets.build.json
+E:\My files\IT\TableDbManagement\TableDbManagement\obj\Debug\net8.0\staticwebassets.development.json
+E:\My files\IT\TableDbManagement\TableDbManagement\obj\Debug\net8.0\staticwebassets\msbuild.TableDbManagement.Microsoft.AspNetCore.StaticWebAssets.props
+E:\My files\IT\TableDbManagement\TableDbManagement\obj\Debug\net8.0\staticwebassets\msbuild.build.TableDbManagement.props
+E:\My files\IT\TableDbManagement\TableDbManagement\obj\Debug\net8.0\staticwebassets\msbuild.buildMultiTargeting.TableDbManagement.props
+E:\My files\IT\TableDbManagement\TableDbManagement\obj\Debug\net8.0\staticwebassets\msbuild.buildTransitive.TableDbManagement.props
+E:\My files\IT\TableDbManagement\TableDbManagement\obj\Debug\net8.0\staticwebassets.pack.json
+E:\My files\IT\TableDbManagement\TableDbManagement\obj\Debug\net8.0\scopedcss\Views\Shared\_Layout.cshtml.rz.scp.css
+E:\My files\IT\TableDbManagement\TableDbManagement\obj\Debug\net8.0\scopedcss\bundle\TableDbManagement.styles.css
+E:\My files\IT\TableDbManagement\TableDbManagement\obj\Debug\net8.0\scopedcss\projectbundle\TableDbManagement.bundle.scp.css
+E:\My files\IT\TableDbManagement\TableDbManagement\obj\Debug\net8.0\TableDbManagement.dll
+E:\My files\IT\TableDbManagement\TableDbManagement\obj\Debug\net8.0\refint\TableDbManagement.dll
+E:\My files\IT\TableDbManagement\TableDbManagement\obj\Debug\net8.0\TableDbManagement.pdb
+E:\My files\IT\TableDbManagement\TableDbManagement\obj\Debug\net8.0\TableDbManagement.genruntimeconfig.cache
+E:\My files\IT\TableDbManagement\TableDbManagement\obj\Debug\net8.0\ref\TableDbManagement.dll
+E:\My files\IT\TableDbManagement\TableDbManagement\bin\Debug\net8.0\Data\DB1.json
+E:\My files\IT\TableDbManagement\TableDbManagement\bin\Debug\net8.0\Data\DB2.json
+E:\My files\IT\TableDbManagement\TableDbManagement\bin\Debug\net8.0\Data\DB3.json
+E:\My files\IT\TableDbManagement v2\TableDbManagement\bin\Debug\net8.0\appsettings.Development.json
+E:\My files\IT\TableDbManagement v2\TableDbManagement\bin\Debug\net8.0\appsettings.json
+E:\My files\IT\TableDbManagement v2\TableDbManagement\bin\Debug\net8.0\Data\DB1.json
+E:\My files\IT\TableDbManagement v2\TableDbManagement\bin\Debug\net8.0\TableDbManagement.staticwebassets.runtime.json
+E:\My files\IT\TableDbManagement v2\TableDbManagement\bin\Debug\net8.0\TableDbManagement.exe
+E:\My files\IT\TableDbManagement v2\TableDbManagement\bin\Debug\net8.0\TableDbManagement.deps.json
+E:\My files\IT\TableDbManagement v2\TableDbManagement\bin\Debug\net8.0\TableDbManagement.runtimeconfig.json
+E:\My files\IT\TableDbManagement v2\TableDbManagement\bin\Debug\net8.0\TableDbManagement.dll
+E:\My files\IT\TableDbManagement v2\TableDbManagement\bin\Debug\net8.0\TableDbManagement.pdb
+E:\My files\IT\TableDbManagement v2\TableDbManagement\obj\Debug\net8.0\TableDbManagement.GeneratedMSBuildEditorConfig.editorconfig
+E:\My files\IT\TableDbManagement v2\TableDbManagement\obj\Debug\net8.0\TableDbManagement.AssemblyInfoInputs.cache
+E:\My files\IT\TableDbManagement v2\TableDbManagement\obj\Debug\net8.0\TableDbManagement.AssemblyInfo.cs
+E:\My files\IT\TableDbManagement v2\TableDbManagement\obj\Debug\net8.0\TableDbManagement.csproj.CoreCompileInputs.cache
+E:\My files\IT\TableDbManagement v2\TableDbManagement\obj\Debug\net8.0\TableDbManagement.MvcApplicationPartsAssemblyInfo.cache
+E:\My files\IT\TableDbManagement v2\TableDbManagement\obj\Debug\net8.0\TableDbManagement.RazorAssemblyInfo.cache
+E:\My files\IT\TableDbManagement v2\TableDbManagement\obj\Debug\net8.0\TableDbManagement.RazorAssemblyInfo.cs
+E:\My files\IT\TableDbManagement v2\TableDbManagement\obj\Debug\net8.0\staticwebassets.build.json
+E:\My files\IT\TableDbManagement v2\TableDbManagement\obj\Debug\net8.0\staticwebassets.development.json
+E:\My files\IT\TableDbManagement v2\TableDbManagement\obj\Debug\net8.0\staticwebassets\msbuild.TableDbManagement.Microsoft.AspNetCore.StaticWebAssets.props
+E:\My files\IT\TableDbManagement v2\TableDbManagement\obj\Debug\net8.0\staticwebassets\msbuild.build.TableDbManagement.props
+E:\My files\IT\TableDbManagement v2\TableDbManagement\obj\Debug\net8.0\staticwebassets\msbuild.buildMultiTargeting.TableDbManagement.props
+E:\My files\IT\TableDbManagement v2\TableDbManagement\obj\Debug\net8.0\staticwebassets\msbuild.buildTransitive.TableDbManagement.props
+E:\My files\IT\TableDbManagement v2\TableDbManagement\obj\Debug\net8.0\staticwebassets.pack.json
+E:\My files\IT\TableDbManagement v2\TableDbManagement\obj\Debug\net8.0\scopedcss\Views\Shared\_Layout.cshtml.rz.scp.css
+E:\My files\IT\TableDbManagement v2\TableDbManagement\obj\Debug\net8.0\scopedcss\bundle\TableDbManagement.styles.css
+E:\My files\IT\TableDbManagement v2\TableDbManagement\obj\Debug\net8.0\scopedcss\projectbundle\TableDbManagement.bundle.scp.css
+E:\My files\IT\TableDbManagement v2\TableDbManagement\obj\Debug\net8.0\TableDbManagement.dll
+E:\My files\IT\TableDbManagement v2\TableDbManagement\obj\Debug\net8.0\refint\TableDbManagement.dll
+E:\My files\IT\TableDbManagement v2\TableDbManagement\obj\Debug\net8.0\TableDbManagement.pdb
+E:\My files\IT\TableDbManagement v2\TableDbManagement\obj\Debug\net8.0\TableDbManagement.genruntimeconfig.cache
+E:\My files\IT\TableDbManagement v2\TableDbManagement\obj\Debug\net8.0\ref\TableDbManagement.dll
+E:\My files\IT\TableDbManagement v2\TableDbManagement\bin\Debug\net8.0\Data\DB2.json

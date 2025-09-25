@@ -1,0 +1,33 @@
+{
+  "name": "DB4",
+  "tables": [
+    {
+      "name": "Table",
+      "fields": [
+        {
+          "name": "ID",
+          "type": "Integer"
+        },
+        {
+          "name": "time",
+          "type": "Time"
+        }
+      ],
+      "rows": [
+        {
+          "id": 1,
+          "values": {
+            "ID": {
+              "$type": "IntegerValue",
+              "value": 1
+            },
+            "time": {
+              "$type": "TimeValue",
+              "time": "23:59:00"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

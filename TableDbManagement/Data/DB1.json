@@ -1,0 +1,116 @@
+{
+  "name": "DB1",
+  "tables": [
+    {
+      "name": "Subjects",
+      "fields": [
+        {
+          "name": "id",
+          "type": "Integer"
+        },
+        {
+          "name": "subject_name",
+          "type": "String"
+        }
+      ],
+      "rows": [
+        {
+          "id": 1,
+          "values": {
+            "id": {
+              "$type": "IntegerValue",
+              "value": 1
+            },
+            "subject_name": {
+              "$type": "StringValue",
+              "value": "Mathanalysis"
+            }
+          }
+        },
+        {
+          "id": 2,
+          "values": {
+            "id": {
+              "$type": "IntegerValue",
+              "value": 2
+            },
+            "subject_name": {
+              "$type": "StringValue",
+              "value": "Linear algebra"
+            }
+          }
+        },
+        {
+          "id": 3,
+          "values": {
+            "id": {
+              "$type": "IntegerValue",
+              "value": 3
+            },
+            "subject_name": {
+              "$type": "StringValue",
+              "value": "Discrete maths"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Lessons",
+      "fields": [
+        {
+          "name": "lesson_num",
+          "type": "Integer"
+        },
+        {
+          "name": "lesson_time",
+          "type": "TimeInvl"
+        }
+      ],
+      "rows": [
+        {
+          "id": 1,
+          "values": {
+            "lesson_num": {
+              "$type": "IntegerValue",
+              "value": 1
+            },
+            "lesson_time": {
+              "$type": "TimeInvlValue",
+              "start": "08:40:00",
+              "end": "10:15:00"
+            }
+          }
+        },
+        {
+          "id": 2,
+          "values": {
+            "lesson_num": {
+              "$type": "IntegerValue",
+              "value": 2
+            },
+            "lesson_time": {
+              "$type": "TimeInvlValue",
+              "start": "10:35:00",
+              "end": "12:10:00"
+            }
+          }
+        },
+        {
+          "id": 3,
+          "values": {
+            "lesson_num": {
+              "$type": "IntegerValue",
+              "value": 3
+            },
+            "lesson_time": {
+              "$type": "TimeInvlValue",
+              "start": "12:20:00",
+              "end": "13:55:00"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

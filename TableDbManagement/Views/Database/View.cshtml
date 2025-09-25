@@ -1,0 +1,104 @@
+﻿@model TableDbManagement.Models.Database
+@{
+    ViewData["Title"] = $"Database: {Model.Name}";
+}
+
+<div class="container">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a asp-controller="Database" asp-action="Index">Databases</a></li>
+            <li class="breadcrumb-item active">@Model.Name</li>
+        </ol>
+    </nav>
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1>Database: @Model.Name</h1>
+    </div>
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <a class="btn btn-success" asp-controller="Table" asp-action="Create"
+           asp-route-databaseName="@Model.Name">
+            <i class="bi bi-plus-circle"></i> Create Table
+        </a>
+        <a asp-action="Download" asp-controller="Database" asp-route-databaseName="@ViewBag.DatabaseName" class="btn btn-primary">
+            Download Database
+        </a>
+    </div>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            @TempData["Success"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    <div class="card">
+        <div class="card-header">
+            <h3>Tables</h3>
+        </div>
+        <div class="card-body">
+            @if (Model.Tables.Any())
+            {
+                <div class="table-responsive">
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th>Table Name</th>
+                                <th>Fields</th>
+                                <th>Rows</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var table in Model.Tables)
+                            {
+                                <tr>
+                                    <td>
+                                        <i class="bi bi-table"></i>
+                                        <a asp-controller="Table" asp-action="View"
+                                           asp-route-databaseName="@Model.Name"
+                                           asp-route-tableName="@table.Name">
+                                            @table.Name
+                                        </a>
+                                    </td>
+                                    <td>@table.Fields.Count</td>
+                                    <td>@table.Rows.Count</td>
+                                    <td>
+                                        <div class="btn-group btn-group-sm">
+                                            <a class="btn btn-outline-primary"
+                                               asp-controller="Table" asp-action="View"
+                                               asp-route-databaseName="@Model.Name"
+                                               asp-route-tableName="@table.Name">
+                                                <i class="bi bi-eye"></i>
+                                            </a>
+                                            <a class="btn btn-outline-secondary"
+                                               asp-controller="Table" asp-action="ManageColumns"
+                                               asp-route-databaseName="@Model.Name"
+                                               asp-route-tableName="@table.Name">
+                                                <i class="bi bi-gear"></i>
+                                            </a>
+                                            <form method="post" asp-controller="Table"
+                                                  asp-action="Delete" style="display: inline;">
+                                                <input type="hidden" name="databaseName" value="@Model.Name" />
+                                                <input type="hidden" name="tableName" value="@table.Name" />
+                                                <button type="submit" class="btn btn-outline-danger"
+                                                        onclick="return confirm('Are you sure you want to delete this table?')">
+                                                    <i class="bi bi-trash"></i>
+                                                </button>
+                                            </form>
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+            else
+            {
+                <p class="text-muted">No tables found. Create your first table.</p>
+            }
+        </div>
+    </div>
+</div>

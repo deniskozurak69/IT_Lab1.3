@@ -1,0 +1,127 @@
+﻿@model TableDbManagement.Models.Table
+@{
+    ViewData["Title"] = $"Table: {Model.Name}";
+}
+
+<div class="container-fluid">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a asp-controller="Database" asp-action="Index">Databases</a></li>
+            <li class="breadcrumb-item">
+                <a asp-controller="Database" asp-action="View" asp-route-databaseName="@ViewBag.DatabaseName">
+                    @ViewBag.DatabaseName
+                </a>
+            </li>
+            <li class="breadcrumb-item active">@Model.Name</li>
+        </ol>
+    </nav>
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1>Table: @Model.Name</h1>
+        <div>
+            <a class="btn btn-success me-2" asp-action="AddRow"
+               asp-route-databaseName="@ViewBag.DatabaseName"
+               asp-route-tableName="@Model.Name">
+                <i class="bi bi-plus-circle"></i> Add Row
+            </a>
+            <a class="btn btn-secondary" asp-action="ManageColumns"
+               asp-route-databaseName="@ViewBag.DatabaseName"
+               asp-route-tableName="@Model.Name">
+                <i class="bi bi-gear"></i> Manage Columns
+            </a>
+        </div>
+    </div>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            @TempData["Success"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    <div class="card">
+        <div class="card-header">
+            <h3>Data (@Model.Rows.Count rows)</h3>
+        </div>
+        <div class="card-body">
+            @if (Model.Fields.Any())
+            {
+                @if (Model.Rows.Any())
+                {
+                    <div class="table-responsive">
+                        <table class="table table-striped table-hover">
+                            <thead class="table-dark">
+                                <tr>
+                                    <!--<th>ID</th>-->
+                                    @foreach (var field in Model.Fields)
+                                    {
+                                        <th>@field.Name <small class="text-muted">(@field.Type)</small></th>
+                                    }
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var row in Model.Rows)
+                                {
+                                    <tr>
+                                        <!--<td><strong>@row.Id</strong></td>-->
+                                        @foreach (var field in Model.Fields)
+                                        {
+                                            <td>
+                                                @if (row.Values.TryGetValue(field.Name, out var value))
+                                                {
+                                                    @value.ToString()
+                                                }
+                                                else
+                                                {
+                                                    <span class="text-muted">-</span>
+                                                }
+                                            </td>
+                                        }
+                                        <td>
+                                            <div class="btn-group btn-group-sm">
+                                                <a class="btn btn-outline-primary"
+                                                   asp-action="EditRow"
+                                                   asp-route-databaseName="@ViewBag.DatabaseName"
+                                                   asp-route-tableName="@Model.Name"
+                                                   asp-route-rowId="@row.Id">
+                                                    <i class="bi bi-pencil"></i>
+                                                </a>
+                                                <form method="post" asp-action="DeleteRow" style="display: inline;">
+                                                    <input type="hidden" name="databaseName" value="@ViewBag.DatabaseName" />
+                                                    <input type="hidden" name="tableName" value="@Model.Name" />
+                                                    <input type="hidden" name="rowId" value="@row.Id" />
+                                                    <button type="submit" class="btn btn-outline-danger"
+                                                            onclick="return confirm('Are you sure you want to delete this row?')">
+                                                        <i class="bi bi-trash"></i>
+                                                    </button>
+                                                </form>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                }
+                else
+                {
+                    <div class="text-center py-5">
+                        <i class="bi bi-table display-1 text-muted"></i>
+                        <p class="text-muted mt-3">No data found. Add your first row.</p>
+                        <a class="btn btn-success" asp-action="AddRow"
+                           asp-route-databaseName="@ViewBag.DatabaseName"
+                           asp-route-tableName="@Model.Name">
+                            <i class="bi bi-plus-circle"></i> Add First Row
+                        </a>
+                    </div>
+                }
+            }
+            else
+            {
+                <p class="text-muted">No fields defined for this table.</p>
+            }
+        </div>
+    </div>
+</div>

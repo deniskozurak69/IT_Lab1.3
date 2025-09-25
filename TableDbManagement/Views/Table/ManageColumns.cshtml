@@ -1,0 +1,164 @@
+﻿@model TableDbManagement.Models.Table
+@{
+    ViewData["Title"] = "Manage Columns";
+}
+
+<div class="container">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a asp-controller="Database" asp-action="Index">Databases</a></li>
+            <li class="breadcrumb-item">
+                <a asp-controller="Database" asp-action="View" asp-route-databaseName="@ViewBag.DatabaseName">
+                    @ViewBag.DatabaseName
+                </a>
+            </li>
+            <li class="breadcrumb-item">
+                <a asp-action="View" asp-route-databaseName="@ViewBag.DatabaseName"
+                   asp-route-tableName="@ViewBag.TableName">@ViewBag.TableName</a>
+            </li>
+            <li class="breadcrumb-item active">Manage Columns</li>
+        </ol>
+    </nav>
+
+    <h1>Manage Columns for @ViewBag.TableName</h1>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            @TempData["Success"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            @TempData["Error"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    <!-- Rename Columns Section -->
+    <div class="card mb-4">
+        <div class="card-header">
+            <h3>Rename Columns</h3>
+        </div>
+        <div class="card-body">
+            @if (Model.Fields.Any())
+            {
+                @foreach (var field in Model.Fields)
+                {
+                    <form method="post" asp-action="RenameColumn" class="row mb-3">
+                        <input type="hidden" name="databaseName" value="@ViewBag.DatabaseName" />
+                        <input type="hidden" name="tableName" value="@ViewBag.TableName" />
+                        <input type="hidden" name="oldName" value="@field.Name" />
+
+                        <div class="col-md-3">
+                            <label class="form-label">Current: @field.Name</label>
+                            <span class="badge bg-info">@field.Type</span>
+                        </div>
+                        <div class="col-md-6">
+                            <input type="text" name="newName" class="form-control"
+                                   placeholder="New column name" value="@field.Name" required>
+                        </div>
+                        <div class="col-md-3">
+                            <button type="submit" class="btn btn-primary btn-sm">
+                                <i class="bi bi-pencil"></i> Rename
+                            </button>
+                        </div>
+                    </form>
+                }
+            }
+            else
+            {
+                <p class="text-muted">No columns to rename.</p>
+            }
+        </div>
+    </div>
+
+    <!-- Reorder Columns Section -->
+    <div class="card mb-4">
+        <div class="card-header">
+            <h3>Reorder Columns</h3>
+        </div>
+        <div class="card-body">
+            @if (Model.Fields.Any())
+            {
+                <form method="post" asp-action="ReorderColumns">
+                    <input type="hidden" name="databaseName" value="@ViewBag.DatabaseName" />
+                    <input type="hidden" name="tableName" value="@ViewBag.TableName" />
+
+                    <p class="text-muted mb-3">Drag and drop to reorder columns:</p>
+
+                    <div id="sortableColumns" class="list-group mb-3">
+                        @for (int i = 0; i < Model.Fields.Count; i++)
+                        {
+                            <div class="list-group-item d-flex justify-content-between align-items-center"
+                                 data-field-name="@Model.Fields[i].Name">
+                                <div>
+                                    <i class="bi bi-grip-vertical text-muted me-2"></i>
+                                    <strong>@Model.Fields[i].Name</strong>
+                                    <span class="badge bg-secondary ms-2">@Model.Fields[i].Type</span>
+                                </div>
+                                <span class="badge bg-primary">@(i + 1)</span>
+                                <input type="hidden" name="columnOrder" value="@Model.Fields[i].Name" />
+                            </div>
+                        }
+                    </div>
+
+                    <button type="submit" class="btn btn-success">
+                        <i class="bi bi-arrow-up-down"></i> Apply New Order
+                    </button>
+                </form>
+            }
+            else
+            {
+                <p class="text-muted">No columns to reorder.</p>
+            }
+        </div>
+    </div>
+
+    <div class="mt-4">
+        <a class="btn btn-secondary" asp-action="View"
+           asp-route-databaseName="@ViewBag.DatabaseName"
+           asp-route-tableName="@ViewBag.TableName">
+            <i class="bi bi-arrow-left"></i> Back to Table
+        </a>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.0/Sortable.min.js"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const sortableList = document.getElementById('sortableColumns');
+        if (sortableList) {
+            new Sortable(sortableList, {
+                animation: 150,
+                ghostClass: 'list-group-item-secondary',
+                onEnd: function(evt) {
+                    updateColumnOrder();
+                    updatePositionBadges();
+                }
+            });
+        }
+
+        function updateColumnOrder() {
+            const items = document.querySelectorAll('#sortableColumns .list-group-item');
+            const hiddenInputs = document.querySelectorAll('input[name="columnOrder"]');
+
+            items.forEach((item, index) => {
+                const fieldName = item.getAttribute('data-field-name');
+                if (hiddenInputs[index]) {
+                    hiddenInputs[index].value = fieldName;
+                }
+            });
+        }
+
+        function updatePositionBadges() {
+            const badges = document.querySelectorAll('#sortableColumns .badge.bg-primary');
+            badges.forEach((badge, index) => {
+                badge.textContent = index + 1;
+            });
+        }
+    });
+</script>

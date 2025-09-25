@@ -1,0 +1,59 @@
+{
+  "name": "DB2",
+  "tables": [
+    {
+      "name": "Subjects",
+      "fields": [
+        {
+          "name": "id",
+          "type": "Integer"
+        },
+        {
+          "name": "subject_name",
+          "type": "String"
+        }
+      ],
+      "rows": [
+        {
+          "id": 1,
+          "values": {
+            "id": {
+              "$type": "IntegerValue",
+              "value": 1
+            },
+            "subject_name": {
+              "$type": "StringValue",
+              "value": "Mathanalysis"
+            }
+          }
+        },
+        {
+          "id": 2,
+          "values": {
+            "id": {
+              "$type": "IntegerValue",
+              "value": 2
+            },
+            "subject_name": {
+              "$type": "StringValue",
+              "value": "Linear algebra"
+            }
+          }
+        },
+        {
+          "id": 3,
+          "values": {
+            "id": {
+              "$type": "IntegerValue",
+              "value": 3
+            },
+            "subject_name": {
+              "$type": "StringValue",
+              "value": "Discrete maths"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

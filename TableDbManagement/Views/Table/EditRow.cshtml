@@ -1,0 +1,108 @@
+﻿@model TableDbManagement.Models.Table
+@{
+    ViewData["Title"] = "Edit Row";
+    var row = ViewBag.Row as TableDbManagement.Models.TableRow;
+}
+
+<div class="container">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a asp-controller="Database" asp-action="Index">Databases</a></li>
+            <li class="breadcrumb-item">
+                <a asp-controller="Database" asp-action="View" asp-route-databaseName="@ViewBag.DatabaseName">
+                    @ViewBag.DatabaseName
+                </a>
+            </li>
+            <li class="breadcrumb-item">
+                <a asp-action="View" asp-route-databaseName="@ViewBag.DatabaseName"
+                   asp-route-tableName="@ViewBag.TableName">@ViewBag.TableName</a>
+            </li>
+            <li class="breadcrumb-item active">Edit Row #@row.Id</li>
+        </ol>
+    </nav>
+
+    <h1>Edit Row #@row.Id</h1>
+
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            @TempData["Error"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    <div class="card">
+        <div class="card-header">
+            <h3>Edit Data</h3>
+        </div>
+        <div class="card-body">
+            <form method="post">
+                <input type="hidden" name="databaseName" value="@ViewBag.DatabaseName" />
+                <input type="hidden" name="tableName" value="@ViewBag.TableName" />
+                <input type="hidden" name="rowId" value="@row.Id" />
+
+                @foreach (var field in Model.Fields)
+                {
+                    <div class="mb-3">
+                        <label class="form-label">
+                            @field.Name
+                            <span class="badge bg-secondary">@field.Type</span>
+                        </label>
+
+                        @{
+                            var currentValue = row.Values.GetValueOrDefault(field.Name)?.ToString() ?? "";
+                        }
+
+                        @switch (field.Type)
+                        {
+                            case TableDbManagement.Models.FieldType.Integer:
+                                <input type="number" name="values[@field.Name]"
+                                       class="form-control"
+                                       value="@currentValue"
+                                       placeholder="Enter integer value" required>
+                                break;
+                            case TableDbManagement.Models.FieldType.Real:
+                                <input type="number" step="any" name="values[@field.Name]"
+                                       class="form-control"
+                                       value="@currentValue"
+                                       placeholder="Enter decimal value" required>
+                                break;
+                            case TableDbManagement.Models.FieldType.Char:
+                                <input type="text" maxlength="1" name="values[@field.Name]"
+                                       class="form-control"
+                                       value="@currentValue"
+                                       placeholder="Enter single character" required>
+                                break;
+                            case TableDbManagement.Models.FieldType.String:
+                                <input type="text" name="values[@field.Name]"
+                                       class="form-control"
+                                       value="@currentValue"
+                                       placeholder="Enter text value" required>
+                                break;
+                            case TableDbManagement.Models.FieldType.Time:
+                                <input type="time" name="values[@field.Name]"
+                                       class="form-control"
+                                       value="@currentValue" required>
+                                <small class="form-text text-muted">Format: HH:MM:SS</small>
+                                break;
+                            case TableDbManagement.Models.FieldType.TimeInvl:
+                                <input type="text" name="values[@field.Name]"
+                                       class="form-control"
+                                       value="@currentValue"
+                                       placeholder="HH:MM:SS - HH:MM:SS" required>
+                                <small class="form-text text-muted">Format: 09:00:00 - 17:00:00</small>
+                                break;
+                        }
+                    </div>
+                }
+
+                <div class="mt-4">
+                    <button type="submit" class="btn btn-primary">Update Row</button>
+                    <a class="btn btn-secondary" asp-action="View"
+                       asp-route-databaseName="@ViewBag.DatabaseName"
+                       asp-route-tableName="@ViewBag.TableName">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
